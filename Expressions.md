@@ -119,5 +119,5 @@ print (0 ^^ 1) # 1
 print (1 == 1 ^^ 2 == 1+1) # 0
 ```
 
-<<< [Previous article]()
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/I-O)
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Flow-Control)
