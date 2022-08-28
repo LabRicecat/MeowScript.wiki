@@ -161,7 +161,7 @@ while(1) {
 Hello
 > Bye
 Bye
->b
+> b
 ```
 
 <<< [Previous article]()  
