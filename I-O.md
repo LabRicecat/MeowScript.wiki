@@ -34,5 +34,5 @@ print {input("> ")}
 This is a user input!
 ```
 
-<<< [Previous article]()  
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Variables)  
 \>\>\> [Next article]()
