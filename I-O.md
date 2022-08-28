@@ -35,4 +35,4 @@ This is a user input!
 ```
 
 <<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Variables)  
-\>\>\> [Next article]()
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Expressions)
