@@ -164,5 +164,5 @@ Bye
 > b
 ```
 
-<<< [Previous article]()  
-\>\>\> [Next Article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Expressions)  
+\>\>\> [Next Article](https://github.com/SirWolfi/MeowScript/wiki/Functions)
