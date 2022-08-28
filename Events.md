@@ -86,5 +86,5 @@ occur new_event(9)
 Triggered!
 ```
 
-<<< [Previous article]()  
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Escape-Sequences)  
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Member-Functions)
