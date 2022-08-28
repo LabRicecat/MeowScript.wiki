@@ -183,5 +183,4 @@ Returns the log10() of a number.
 ```
 math.log10(<num>)
 ```
-<<< [Previous article]()
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Modules)
