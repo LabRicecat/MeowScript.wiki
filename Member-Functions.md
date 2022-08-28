@@ -329,5 +329,5 @@ my_string.empty()
 1
 ```
 
-<<< [Previous article]()  
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Events)  
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Modules)
