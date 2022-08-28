@@ -100,5 +100,5 @@ list(5) # [0,1,2,3,4]
 typeof {list(unknown)} # "Void"
 ```
 
-<<< [Previous article]()  
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki)  
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/I-O)
