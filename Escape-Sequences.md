@@ -25,5 +25,5 @@ Many "prints"
 can be put into one line
 using some \ !
 ```
-<<< [Previous article]()
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Functions)
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Events)
