@@ -41,5 +41,5 @@ baz(1,"1") # prints [1,"1"]
 
 ```
 
-<<< [Previous article]()  
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Flow-Controle)  
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Escape-Sequences)
