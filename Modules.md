@@ -55,5 +55,5 @@ using os
 os.date()
 ```
 
-<<< [Previous article]()  
-\>\>\> [Next article]()
+<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Member-Functions)  
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Standard-Library)
