@@ -1,12 +1,12 @@
 # Introduction
 *Node: This is written for people who have at least some experience with programming!*
 
-MeowScript is an interpreted dynamicly typed, lexical scoped scripting language.
+MeowScript is an interpreted dynamically typed, lexical scoped scripting language.
 
 The purpose of MeowScript is to be used as an automation tool or for small projects.
 
 ## Lexing
-The tokens in MeowScript are seperated by spaces, taps and special characters.  
+The tokens in MeowScript are separated by spaces, taps and special characters.  
 For example, this text:
 ```
 name(Name 134)     "some text" {
@@ -21,7 +21,7 @@ name,(Name 134),"some text",{more text}
 ## Parsing
 
 ### Parsing Types
-The parser analyzes the tokens and assignes each one a type.  
+The parser analyzes the tokens and assigns each one a type.  
 These types are:
 
  - Number
@@ -84,7 +84,7 @@ For example, let us assume we have a command `a` which always returns 0.
 ```
 print {a}
 ```  
-This would ouput: `0`  
+This would output: `0`  
 *Node: see [this article]() for more information about `print`*
 
 #### Name
@@ -110,7 +110,7 @@ Possible expressions:
 For a list of operators and their priority see [this article]().
 
 #### Argumentlist
-An argumentlist is a list of tokens seperated by `,` and capsuled in `()`.  
+An argumentlist is a list of tokens separated by `,` and capsuled in `()`.  
 Possible argumentlists:
 ```  
 (1, 2, 3)
@@ -145,7 +145,7 @@ Every command and every function returns something. (This can also be `"Void"`)
 This return will be passed down and handled by the current parsing instance.  
 
 Let assume we have a command `a` which return 0  
-and a command `b` wich returns nothing (`Void`).  
+and a command `b` which returns nothing (`Void`).  
 
 ```
 a # output: 0
@@ -154,7 +154,5 @@ b # no output
 print {a} # output: 0
 print {b} # error: "compound did not return something!"
 ```
-For information about the `return` command see [this article]().
-
-<<< [Previous article]()   
-\>\>\> [Next article]()
+  
+\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Variables)
