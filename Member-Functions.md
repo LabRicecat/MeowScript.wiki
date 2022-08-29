@@ -328,6 +328,26 @@ my_string.empty()
 0
 1
 ```
+### to_upper
+Turns all letters in the string to their uppercase version.
+```
+new my_string "Hello, World!"
+my_string.to_upper()
+print my_string
+```
+```
+HELLO, WORLD!
+```
+### to_lower
+Turns all letters in the string to their lowercase version.
+```
+new my_string "Hello, World!"
+my_string.to_lower()
+print my_string
+```
+```
+hello, world!
+```
 
 <<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Events)  
 \>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Modules)
