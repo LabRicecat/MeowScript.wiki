@@ -35,6 +35,13 @@ set a 43 # a from above is now 43
 set b 10 # if b does not exist -> make new variable
 ```
 
+## const
+With the command `const` you can make a new variable which will never change its value.  
+If you try to change it, an error will be thrown.
+```
+const new_const 12
+set new_const 3 # error!
+```
 ## look
 The command `look` returns the content of a variable.
 ```
