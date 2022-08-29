@@ -17,6 +17,17 @@ will be lexed to:
 ```  
 name,(Name 134),"some text",{more text}
 ```
+### Comments
+Line-comments can be made using the `#` character, and multi line-comments using `##` to capsule them.  
+For example:
+```
+# This is a line-comment.
+
+##
+This is a multi line-comment.
+This line is still a comment.
+##
+```
 
 ## Parsing
 
