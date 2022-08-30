@@ -41,7 +41,7 @@ You can include native modules or modules out of the [standard library]().
 using <module>
 ```
 Native modules have to be:
-  - on windows: C:\Program Files\.meowscript\lib\
+  - on windows: C:\Program Files\\.meowscript\lib\
   - on linux (*nix): ~/.meowscript/lib/
 
 The standard library is always loaded.  
