@@ -12,7 +12,7 @@ new a "And bye!"
 
 print 123 # output: 123
 print "Hello World!" # output: Hello World
-print a # output: And By!
+print a # output: And Bye!
 ```
 *Node: the print function does not return anything.*  
 *Node: passed down strings will be printed with quotes, if you use print, they don't!*
