@@ -107,5 +107,16 @@ list(5) # [0,1,2,3,4]
 typeof {list(unknown)} # "Void"
 ```
 
+## str2var
+Returns a variable based of the given string input.  
+Throws an error if it fails.
+```
+new a "123"
+new b {str2var(a)}
+
+print b # 123
+typeof b # Number
+```
+
 <<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki)  
 \>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/I-O)
