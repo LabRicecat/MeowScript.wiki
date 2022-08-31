@@ -41,5 +41,20 @@ baz(1,"1") # prints [1,"1"]
 
 ```
 
+## Block returns
+You can block the return of a function by adding a "!" after the call.  
+This can be useful if you don't want the return value of the function to be printed if it's not caught.  
+```
+new x 0
+func foo()->Number {
+	set x (x+1)
+	return x
+}
+
+foo() # 1
+foo()! # nothing
+foo() # 3
+```
+
 <<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Flow-Controle)  
 \>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Escape-Sequences)
