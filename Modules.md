@@ -1,4 +1,23 @@
-# External sources
+## using
+
+You can include native modules or modules out of the [standard library]().  
+```
+using <module>
+```
+Native modules have to be:
+  - on windows: C:\Program Files\\.meowscript\lib\
+  - on linux (*nix): ~/.meowscript/lib/
+
+The standard library is always loaded.  
+
+Example:  
+```
+# enabling module "os" from the stdlib
+using os
+
+# calling method "date" from the module os
+os.date()
+``` 
 
 ## import
 
@@ -34,25 +53,5 @@ If you run `B.mws` this will output:
 1
 ```
 
-## using
-
-You can include native modules or modules out of the [standard library]().  
-```
-using <module>
-```
-Native modules have to be:
-  - on windows: C:\Program Files\\.meowscript\lib\
-  - on linux (*nix): ~/.meowscript/lib/
-
-The standard library is always loaded.  
-
-Example:  
-```
-# enabling module "os" from the stdlib
-using os
-
-# calling method "date" from the module os
-os.date()
-``` 
 
 [>>> Next article](https://github.com/SirWolfi/MeowScript/wiki/Standard-Library)
