@@ -18,7 +18,7 @@ This created 4 variables
 |  c        | Number | 0      |
 
 ## set
-`set` sets a variable that already exists to a value, even if it's above the current scope.
+`set` sets a variable that already exists to a value, even if it's above the current scope.  
 If the variable does not exit yet, it acts just like `new`.
 ```
 new a 12
@@ -47,7 +47,7 @@ typeof var # "String"
 ```
 
 ## Type Casts
-In MeowScript are commands to cast one type to another.
+In MeowScript are commands to cast one type to another.  
 These functions don't crash if they fail, but return a `void` type which can be checked like this:
 ```
 typeof {number("abc")} # "Void"
@@ -82,4 +82,4 @@ str2var("[7,1,4]") # [7,1,4]
 str2var("1.234") # 1.234
 ```
 
-[>>> next article](./IO)
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/IO)
