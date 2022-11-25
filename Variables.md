@@ -1,122 +1,85 @@
-# Variables
-Variables can store values.  
-Possible types of a variables are:
- - Number
- - String
- - List  
- 
-MeowScript is lexical scopes, so variables stop to exist when their scope ends.
+Variables in MeowScript are lexical scoped, dynamic typed and mutable.
 
-## new/set
-With `new` you create a new variable with a given value.  
+## new
+To create a new variable you use the `new` command.
 ```
-new <name> <value>
-```
-For example:
-```
-new the_answer 42
-new text "Hello, World!"
-new shopping_list ["Apple","Bread"]
-```
-This creates three variables in the current scope.
+new num 12
+new str "hello"
+new lst [1,2,3]
 
+new c
+```
+This created 4 variables
+|  variable |  type  |  value |
+|---------- |------- | ------ |
+|  num      | Number | 12     |
+|  str      | String | "hello"|
+|  lst      | List   | [1,2,3]|
+|  c        | Number | 0      |
 
-With `set` you set an already existing variable in your current scope or in any scope above.
-```
-set <name> <value>
-```
-For example:
-```
-new a 44
-
-# ... new scope
-
-set a 43 # a from above is now 43
-set b 10 # if b does not exist -> make new variable
-```
-
-## const
-With the command `const` you can make a new variable which will never change its value.  
-If you try to change it, an error will be thrown.
-```
-const new_const 12
-set new_const 3 # error!
-```
-## look
-The command `look` returns the content of a variable.
-```
-look <variable>
-```
-For example:
+## set
+`set` sets a variable that already exists to a value, even if it's above the current scope.
+If the variable does not exit yet, it acts just like `new`.
 ```
 new a 12
-new b "text"
+{
+	set a 22
+	set b 42
+}
+```
+`a` is now 22, and `b` is out of scope already.
 
-look a # output: 12
-look b # output: text
+## const
+To create immutable variables you use `const`. This variables can not be changed later on.
+```
+const PI 3.14
+
+set PI "wha" # error!
 ```
 
 ## typeof
-`typeof` returns the analyzed type of a token
+You can get the typename as string from something using the `typeof` command.
 ```
-typeof <token>
-```
-For example:
-```
-new b 34
+new var "cool things"
 
-typeof a # "Name"
-typeof b # "Number"
 typeof 12 # "Number"
-typeof [1,2,3] # "List"
-...
+typeof var # "String"
 ```
 
-## casts
-You can also cast one type to another type.
+## Type Casts
+In MeowScript are commands to cast one type to another.
+These functions don't crash if they fail, but return a `void` type which can be checked like this:
+```
+typeof {number("abc")} # "Void"
+```
 
-### string
-The command `string` casts its parameter to a string.
+### string()
+Converts its argument into a string.
 ```
 string(12) # "12"
-string("string") # "string"
 string([1,2,3]) # "[1,2,3]"
+string("something") # "something"
 ```
 
-### number
-The command `number` casts its parameter to a number.  
-If it fails, it returns a token with the type `"Void"` which can be checked with `typeof`.
-
+### number()
+Converts its argument into a number.
 ```
-new a "123"
-number("12.43") # 12.43
-number(a) # 123
-
-typeof {number([1,3,6])} # "Void"
-typeof {number("12a")} # "Void"
+number("12.34") # 12.34
+number("-0.13") # -0.13
 ```
 
-### list
-The command `list` casts it's parameter to a list.  
-If it fails, it returns a token with the type `"Void"` which can be checked with `typeof`.
-
+### list()
+Converts its argument into a string.
 ```
-list("Hello") # ["H","e","l","l","o"]
 list(5) # [0,1,2,3,4]
-
-typeof {list(unknown)} # "Void"
+list("Hi!") # ["H","i","!"]
 ```
 
 ## str2var
-Returns a variable based of the given string input.  
-Throws an error if it fails.
+Takes a string as input and constructs a variable using it.
 ```
-new a "123"
-new b {str2var(a)}
-
-print b # 123
-typeof b # Number
+str2var("[7,1,4]") # [7,1,4]
+str2var("1.234") # 1.234
 ```
 
-<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki)  
-\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/I-O)
+[>>> next article](./IO)
