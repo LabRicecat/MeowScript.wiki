@@ -163,4 +163,4 @@ struct D (A) { ... }
 `C` does now always match an `A` and `B`. A `D` now always matches at least an `A`.  
 If `B` would have defined something that already exists with the same name in `A`, `C` would use the one `A` provided because it was first in the list.
 
-[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/Primitiv-Methods)
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/Primitive-Methods)
