@@ -1,60 +1,103 @@
-# Functions
-Functions in MeowScript are defined using the `func` command.  
-```
-func <name> <arguments> -> <return_type> <compound>
-```
-Possible return types are:
- - String
- - Number
- - List
- - Any (aka String or Number or List)
- - Void (No return-value)  
+Functions are a stored piece of code that can be run multiple times each time with different parameters to process and to return a value based upon.
 
-Returns can be performed using the `return` command.
+There are 3 ways of defining a function in MeowScript:
+
+## Long Notation
+The long notation looks like this:
 ```
-return <value>
+func name([parameters]) -> return_type {
+	...
+}
+```
+Valid return types are:
+- Number
+- String
+- List
+- Any
+- Void
+- Object
+as well as the name of any current defined struct.
+
+## Any Notation
+This is the same as the long notation, but you are allowed to remove the `-> return_type` and MeowScript assumes you mean `Any`.
+
+## Short notation
+The short notation looks like something like this:
+```
+func name([parameters]) => <ongoing...>
+```
+This function type instantly returns whatever comes after the `=>` and is not limited to any amount of following arguments.
+Examples:
+```
+func num() => 12
+func calc() => 1 + 2 * 3
+func foo() => {calc();num()}
+func bar() => [9,"hi",6]
 ```
 
-## Examples
+## Returning
+You can return two ways:
+
+### Explicit return
+To explicitly return a value, you use the `return` command.
 ```
-# No parameters, returns a number
-func foo()->Number {
-	return 12
+return 12 # returns 12
+return    # returns void
+```
+After a return no more lines are executed.
+
+### Implicit return
+If no explicit return was found and the last executed line returned something, we use this command.
+
+An example of implicit returns:
+```
+func foo() => 12
+
+func bar() {
+	...
+	foo() # we return 12
 }
 
-# One parameter of type Any, returns nothing
-func bar(a)->Void {
-	print {typeof a}
+func baz() {
+	new z "hehe"
+	
+	z # we return "hehe"
 }
-
-# Two parameters of type Number and String, returns a list
-func baz(a :: Number,b :: String)->List {
-	if({string(a)} == b) {
-		return [a,b]
-	}
-	return []
-}
-
-foo() # prints 12
-bar(12) # prints "Number"
-baz(1,"1") # prints [1,"1"]
-
 ```
 
-## Block returns
-You can block the return of a function by adding a "!" after the call.  
-This can be useful if you don't want the return value of the function to be printed if it's not caught.  
+## Parameters lists
+A parameter list looks usually something like this:
 ```
-new x 0
-func foo()->Number {
-	set x (x+1)
-	return x
+([name [:: Typename],...])
+```
+Typenames are the same as a `return_type`. If no type is provided, `Any` is assumed.
+
+## Calling functions
+Calling a function is very simple:
+```
+function_name(<params>)[!]
+```
+If the arguments don't match any overload of the function an error is thrown.
+The optional `!` after a function calls tells MeowScript to throw away whatever the function returns, even if it's `void`.
+
+## Function overloading
+Two functions can share the same name as long as their parameters differ from each other.
+Here an example where we overload `foo` three times.
+```
+func foo() => 12
+func foo(a :: String) -> Number {
+	return {number(a)}
+}
+func foo(a :: List) {
+	print "This is a list!!"
 }
 
-foo() # 1
+foo() # 12
+foo("123") # 123
+foo([1,2,3]) # This is a list!!
+
 foo()! # nothing
-foo() # 3
 ```
 
-<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Flow-Controle)  
-\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Escape-Sequences)
+
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/Events)
