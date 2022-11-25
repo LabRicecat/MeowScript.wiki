@@ -1,4 +1,3 @@
-# Standard library
 
 ## filesystem
 ```
@@ -124,6 +123,30 @@ Clears the console.
 os.clear()
 ```
 
+### args
+Returns a list of all arguments provided to the interpreter when the oringinal file got executed.
+```
+$ meow-script main.mws <arg1> <arg2> ...
+```
+
+```
+os.args()
+```
+
+### utime
+Returns the current unix time stamp.
+```
+os.utime()
+```
+
+### time
+Returns based of the argument either the seconds, minutes or hours.
+```
+os.time("seconds")
+os.time("minutes")
+os.time("hours")
+```
+
 ## math
 ```
 using math
@@ -183,4 +206,15 @@ Returns the log10() of a number.
 ```
 math.log10(<num>)
 ```
-<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Modules)
+
+### int
+Returns the number without any decimals.
+```
+math.int(<num>)
+```
+
+### round
+Returns a rounded version of a number.
+```
+os.round(<num>,<digits>)
+```
