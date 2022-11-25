@@ -1,5 +1,6 @@
 Welcome to MeowScritpt!
-This wiki will teach you how to write MeowScript but be careful, this wiki is written for people who have already programmed before. If you haven't consider reading the book instead! (Link coming later)
+This wiki will teach you how to write MeowScript but be careful, this wiki is written for people who have already programmed before.  
+If you haven't consider reading the book instead! (Link coming later)
 
 ## Paradigms
 MeowScript is
@@ -175,7 +176,7 @@ command argument1 argument2 {
  ....
 } () ...
 ```
-An argument can be type.
+An argument can be type.  
 
 There are also commands that use an unspecified amount of arguments.
 
@@ -186,6 +187,6 @@ If something gets returned that is not `void` some rules are to be considered:
 - If we are not the in main scope and there are more lines with commands still to come, we ignore it.
 - If we are not in the main scope and there are no more lines with commands left, we return down the current return.
 
-Compounds, if they aren't used as body of something (a function for example), run their context and return the their result down, may it even be `void`.
+Compounds, if they aren't used as body of something (a function for example), run their context and  return the their result down, may it even be `void`.
 
-[>>> next article](https://github.com/LabRicecat/MeowScript/wiki/variables)
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/variables)
