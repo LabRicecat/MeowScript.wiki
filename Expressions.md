@@ -70,4 +70,4 @@ Errors if `left` is not a variable.
 
 Priority: -999
 
-[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/Expressions/FlowControl)
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/FlowControl)
