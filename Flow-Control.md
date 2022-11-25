@@ -1,168 +1,155 @@
-# Flow Control
+There are some commands in MeowScript that make it possible execute code on some conditions or in a specific way.
+
+# if/else
 
 ## if
-
-Checks for an expression to be 1, and if yes, runs the given compound.
+`if` executes code if a given expression equals to `1`.
 ```
-if <expression> <compound>
-```
-For example:
-```
-new a 12
-
-if(a == 12) {
-	print "a is 12!"
-}
-if(a != 12) {
-	print "a is not 12!"
+if(something == something) {
+	do something
 }
 ```
-```
-a is not 12!
-```
-*Node: if the expression fails, the compound will not be run and potential errors will not be checked for.*
-
-## elif
-If the last if statement in the current scope failed and a given expression is 1, a compound will be run.
-```
-elif <expression> <compound>
-```
-For example:
-```
-new in {input()}
-
-if(in == "Hello") {
-	print "Hii!"
-}
-elif(in == "Bye") {
-	print "cya!"
-}
-```
+The curly braces and the expression has t be on the same line!
 
 ## else
-
-If the last if statement failed, a compound will be run.
+Checks if the last `if` in the current scope failed (aka did not execute) and executes something if the check succeeds.
 ```
-else <compound>
-```
-For example:
-```
-if(1 == 1) {
-	print "Math works!"
+if(1 == 2) {
+	print "I think the universe is wrong..."
 }
 else {
-	print "Oh no..."
+	print "nevermind..." # gets executed!
 }
 ```
 
-This also works:  
+## elif
+A combination of `else` and `if`.
+Executes something if the last `if` fails and a given expression equals to `1`.
+This can be chained as well.
 ```
-if(...) {...}  
-elif (...) {...}  
-elif (...) {...}  
-else {...}
-```
-
-## Loops
-
-### for
-
-The for loop iterates over a given type.  
-If it's a number, the loop iterates from 0 to the given number.  
-If it's a string, the loop iterates over each character of the string.  
-If it's a list, the loop iterates over each element.  
-
-```
-for <name> in <iterate> <compound>
+if(1 + 1 == 3) { # fails
+	print "math is wrong"
+}
+elif(1 * 1 == 1 + 1) { # fails
+	print "math is still wrong"
+}
+elif(11 - 1 == 10) { # executes!
+	print "yaay math is not wrong!"
+}
+else { # gets ignored
+	print "huh??"
+}
 ```
 
-For example:
+# Loops
+
+## while
+Execute it's body while the given expression equals to `1`.
 ```
-new to_iter 5
-for i in to_iter {
+new counter 5
+while(counter != 0) {
+	print counter
+	counter = counter - 1
+}
+```
+This will output:
+```
+5
+4
+3
+2
+1
+```
+## for
+Iterates through a given value and sets a variable based on the iteration each time the loop runs.
+```
+for <var> in <value> {
+
+}
+```
+
+### for on strings
+```
+for i in "Hello" {
 	print i
-	if(i == 4) {
-		print "Nearly the end..."
-	}	
 }
 ```
+This loops over each character in the given string.
+Output:
+```
+H
+e
+l
+l
+o
+```
+
+## for on numbers
+```
+for i in 4 {
+
+}
+```
+This will run the body setting `i` starting with `0` and ending with `3`.
+Output:
 ```
 0
 1
 2
 3
-4
-Nearly the end...
-5
 ```
 
-### while
-
-Executes a compound until an expression is no longer 1. 
+### for on lists
 ```
-while <expression> <compound>
-```  
-For example:
-```
-new num 4
-
-while(num != 0) {
-	print num
-	set num (num-1)
+for i in [1,"2",[3,4]] {
+	print i
 }
 ```
+Loops over every element of the list beginning at the front.
 ```
-4
-3
-2
 1
+2
+[3,4]
 ```
 
-### continue
-
-Instantly go to the next iteration of a loop.
+## continue
+The command `continue` will end the current run of the loop and start a new one right away.
+Example:
 ```
-continue
-```
-For example:
-```
-for i in ["A","B","C","D"] {
-	if(i == "B") {
+for i in 10 {
+	if(i % 2 == 0) {
 		continue
 	}
 	print i
 }
 ```
+This will output all even numbers from 0 to 9:
 ```
-A
-C
-D
+0
+2
+4
+6
+8
 ```
 
-### break
-Breaks out of a loop instantly.
+## break
+Quits a loop, not allowing any further iterations or executions of the loop in general.
 ```
-break
-```
-For example:
-```
-new answ "-"
-
-while(1) {
-	set answ {input("> ")}
-	if(answ == "b") {
+new inp ""
+while(true) {
+	inp = {input("> ")}
+	if(inp == "q") {
+		print "exit!"
 		break
 	}
-	print answ
 }
 ```
+Possible output:
 ```
-> Hello
-Hello
-> Bye
-Bye
-> b
+> hi
+> huh
+> q
+exit!
 ```
 
-<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Expressions)  
-\>\>\> [Next Article](https://github.com/SirWolfi/MeowScript/wiki/Functions)
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/Functions)
