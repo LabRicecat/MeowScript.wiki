@@ -1,90 +1,64 @@
-# Events
+Events are stored as a list of functions with a certain visibility.
 
-Events can be defined, listen to and be occurred.
-
-## event
-Define an event.
+To define an event you use the `event` command:
 ```
-event <visibility> <name> <parameters>
+event <visibility> name([parameters])
 ```
-There are 4 possible visibilities:
- - `public`: can be accessed by any file
- - `private`: can be accessed only by the file it was defined in
- - `listen_only`: any file can listen to this event, but only the file it was defined in can let it occur
- - `occur_only` any file can let this event occur, but only the file it was defined in can listen to it
+There are 4 visibility:
+- `public`
+- `private`
+- `occur_only`
+- `listen_only`
 
-`parameters` are the same as function parameters.  
+An event that is `public` can be accessed by any file. A `private` one only by the file it was defined in.
+`occur_only` and `listen_only` are self explanatory, but they only restrict the use if their outside of the file they were defined in!
 
-For example:
+## Listen to an event
+To "listen" to event mean to append a listener function that gets added to the list of the event.
 ```
-# No parameters, can be accessed by any file
-event public new_event()
-
-# One parameter of type Number, can only be accessed by this file
-event private number_event(num :: Number)
-
-# Two parameters of type String and List, can only be listened to by this file
-event call_only call_event(str :: String, some_list :: List)
-```
-
-Events are always global, but bind to their file based on their visibility.
-
-## listen
-With `listen` you can attach code to an event.
-```
-listen <event> <parameters> <compound>
-```
-`event` must exist and be accessible by the current file.  
-`parameters` must be the same as the parameters of the event.  
-
-Examples:
-```
-event public new_event(a :: Number, b :: Number)
-
-# Will print `a+b` if the event gets triggered 
-listen new_event(a :: Number, b :: Number) {
-	print (a+b)
-}
-
-# This works also!
-listen new_event(a,b) {
-	print (a-b)
+listen <event>(<parameters>) {
+  ...
 }
 ```
 
-Listeners can't return anything!
-
-## occur
-
-Executes all listeners of the given event with the given arguments if the event is accessible.
+## Letting an event occur
+To let an event occur means to execute all listeners with some given arguments in the order they got appended to the event.
 
 ```
-occur <event> <arguments>
+occur <event>(<arguments>)
 ```
 
-The listeners will be executes in order they were registered.
+## Example
 
-For example:  
 ```
-event public new_event(num :: Number)
+event public greet_all()
+event public calc(num :: Number)
 
-listen new_event(num) {
-	print num
+listen calc(num) {
+	print (num + 10)
 }
 
-occur new_event(12)
-
-listen new_event(num) {
-	print "Triggered!"
+listen greet_all() {
+	print "Hello Bob!"
 }
 
-occur new_event(9)
+listen greet_all() {
+	print "Nice to see you liz!"
+}
+
+listen calc(num) {
+	print (num * num)
+}
+
+occur greet_all()
+occur calc(12)
 ```
+This will output:
 ```
-12
-9
-Triggered!
+Hello Bob!
+Nice to see you liz!
+22
+144
 ```
 
-<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Escape-Sequences)  
-\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Member-Functions)
+[>>> Next Article](https://github.com/LabRicecat/MeowScript/wiki/Structs)
