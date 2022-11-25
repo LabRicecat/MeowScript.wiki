@@ -1,169 +1,191 @@
-# Introduction
-*Node: This is written for people who have at least some experience with programming!*
+Welcome to MeowScritpt!
+This wiki will teach you how to write MeowScript but be careful, this wiki is written for people who have already programmed before. If you haven't consider reading the book instead! (Link coming later)
 
-MeowScript is an interpreted dynamically typed, lexical scoped scripting language.
+## Paradigms
+MeowScript is
+- interpreted
+- dynamic typed
+- lexical scoped
+- object oriented
+- procederal
+- structured
+- half context free
+- lazy
+- unbiased
 
-The purpose of MeowScript is to be used as an automation tool or for small projects.
+## Comments
+A line comment is started´ with a `#` and a multi line comment begins and ends with a `##`
 
-## Lexing
-The tokens in MeowScript are separated by spaces, taps and special characters.  
-For example, this text:
+## Types and their literals
+
+### Number
+A basic number. Can hold negative as well as floating point numbers
+
 ```
-name(Name 134)     "some text" {
-	more text
-}
-```  
-will be lexed to:  
-```  
-name,(Name 134),"some text",{more text}
+12
+42.001
+(-54.13)
 ```
-### Comments
-Line-comments can be made using the `#` character, and multi line-comments using `##` to capsule them.  
-For example:
-```
-# This is a line-comment.
+### String
+A list of characters that can also handle escape sequences.
+(has nothing to do with type `List`)
 
-##
-This is a multi line-comment.
-This line is still a comment.
-##
+```
+"Hello, "
+"World!\n"
+" \rsomething something\t\t "
 ```
 
-## Parsing
+List of escape sequences:
+ - `\n` -> Newline
+ - `\r` -> Carry return
+ - `\t` -> Vertical tab
+ - `\\` -> Normal backslash
 
-### Parsing Types
-The parser analyzes the tokens and assigns each one a type.  
-These types are:
+### List
+A dynamic list that can hold any amount of elements of the `VariableType` subset.
 
- - Number
- - String
- - List
- - Function
- - Command
- - Compound
- - Name
- - Expression
- - Argumentlist
- - Operator
- - Module
- 
- #### Number
- Any integer or float.  
- To make it a negative number, you need to put it into `()`  
- Possible numbers:
- ```
- 1
- 42.001
- (-34.60)
- ```
- 
- #### String
- Any characters in quotes (`""`)  
- Possible strings:
- ```  
- "Hello, "
- " World!"
- " Bye World! "
- ```
- 
- #### List
- A list of token with the types: `Number`, `String`, `List`  
- Possible lists:
- ```
- [1,2,3]
- ["This","looks","cool!"]
- [[1,2],[3,4],[5,6]]
- [1,"2",[3]]
- ```
-
-#### Function
-Any already defined function's name.
-
-#### Command
-Any built in command's name.
-
-#### Compound
-A compound capsules code which return value will be used.  
-Possible compounds:
 ```
-{...}
+[1,2,3]
+["This"," is ","a list!"]
+[[1,2],[3,4],[5,6]]
+[1,"2",[3]]
+```
+
+### Dictionary
+A map of keys and values of any type.
+
+```
 {
-	...
+	"key" = 12,
+	key2 = "woo",
+	"shopping list" = ["salad","bread","cookies"],
+	subdic = {
+		1 = 2,
+		"a" = b
+	},
 }
-```  
-For example, let us assume we have a command `a` which always returns 0.  
 ```
-print {a}
-```  
-This would output: `0`  
-*Node: see [this article]() for more information about `print`*
 
-#### Name
-Any characters which:
- - do not **start** with a number
- - have use `[A-Za-z0-9_]`  
- 
-Possible names:
-```  
-name
-Name34
-c00l_name
-```
- 
-#### Expression
-A mathematical expression capsuled with `()`.  
-Possible expressions:
-```  
-((1+2) * 3)  
-(34)  
-("He" + "llo, " + "World!)
-```  
-For a list of operators and their priority see [this article]().
+### Function
+Any name that has been used previously to define a function.
 
-#### Argumentlist
-An argumentlist is a list of tokens separated by `,` and capsuled in `()`.  
-Possible argumentlists:
-```  
-(1, 2, 3)
-("text !",[1,2,3],42)
-```  
-  
-#### Operator
-A character sequence matching `[+-~=><^!?*/%.]`  
-Operators get merged together so `x! =y` will be parsed as `x != y`  
-Possible operators:
+### Command
+A built in command name.
+
+### Compound
+A code snippet that has been put into curly braces. (`{}`)
+
 ```
-+
+{code that does stuff; ...}
+```
+### Name
+Any set of characters that follows these rules:
+ - First character is not a number
+ - Rest is either `A-Z`, `a-z`, `0-9` or `_`
+```
+a_Name
+am2cool4u
+sTufF
+```
+### Expression
+A sequence of mathematical terms following the rule of:
+`(left operator right)`.
+
+```
+(1 + 2 * 3 == 9)
+(42.2 / (3 - 2.2))
+```
+### Argumentlist
+A list or values, compounds and expressions that is inbetween two braces (`()`).
+
+```
+(12.3,"hi",[1,2,3])
+({...},(12*23),(-44.6))
+()
+```
+### Parameterlist
+Similar to an `Argumentlist` but with more restrictions.
+Used as parameter lists for functions.
+
+```
+(a :: Number, b, c :: String)
+(a,b,c)
+()
+```
+
+### Operator
+A combination of only special characters that is in the list of known operators.
+```
 ==
-^^
++
+-
+^
 ```
-*Node: operators can be any length, but most operators are only 1-2 characters long.*
 
-#### Module
-A name of an loaded module.  
-See [this article]() for more information about modules  
-
-As module detected get also disabled modules but not unloaded ones.  
-Possible modules (from the standard library):
+### Module
+A loaded module that can be used to call methods on or to be enabled.
+In the standard library are three:
 ```
 os
 filesystem
 math
 ```
+But others can be added at runtime by the user.
 
-### Returning
-Every command and every function returns something. (This can also be `"Void"`)  
-This return will be passed down and handled by the current parsing instance.  
+### Struct
+An already defined structure in either the current or in a scope below the current.
 
-Let assume we have a command `a` which return 0  
-and a command `b` which returns nothing (`Void`).  
+### Object
+A object is an instance of a struct. It has no literal.
 
+### Event
+An defined event by the `event` command. No literal.
+
+### Keyword
+Some reserved words used by MeowScript to ensure that some names don't get used as function names.
 ```
-a # output: 0
-b # no output
-
-print {a} # output: 0
-print {b} # error: "compound did not return something!"
+public
+private
+occur_only
 ```
-  
-\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Variables)
+
+## Type Subsets
+There are some subsets of the main set of types.
+
+### VariableType
+Any type that a variable can hold. This includes:
+- Number
+- String
+- List
+- Dictionary
+- Object
+
+### MethodSet
+Any type that can be methods be called on. This includes:
+- List
+- Dictionary
+- Object
+- Module
+
+## Execution process
+MeowScript executes line by line, but things that are in braces counts still as one line.
+```
+command argument1 argument2 {
+ ....
+} () ...
+```
+An argument can be type.
+
+There are also commands that use an unspecified amount of arguments.
+
+## Returning
+Everything in MeowScript returns something, even if it's just `void`.
+If something gets returned that is not `void` some rules are to be considered:
+- If we are in the main scope, the return value will be printed to the console.
+- If we are not the in main scope and there are more lines with commands still to come, we ignore it.
+- If we are not in the main scope and there are no more lines with commands left, we return down the current return.
+
+Compounds, if they aren't used as body of something (a function for example), run their context and return the their result down, may it even be `void`.
+
+[>>> next article](https://github.com/LabRicecat/MeowScript/wiki/variables)
