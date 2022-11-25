@@ -53,7 +53,6 @@ using os
 
 # calling method "date" from the module os
 os.date()
-```
+``` 
 
-<<< [Previous article](https://github.com/SirWolfi/MeowScript/wiki/Member-Functions)  
-\>\>\> [Next article](https://github.com/SirWolfi/MeowScript/wiki/Standard-Library)
+[>>> Next article](https://github.com/SirWolfi/MeowScript/wiki/Standard-Library)
