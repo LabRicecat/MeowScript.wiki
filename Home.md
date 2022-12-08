@@ -1,4 +1,4 @@
-Welcome to MeowScritpt!
+Welcome to MeowScript!
 This wiki will teach you how to write MeowScript but be careful, this wiki is written for people who have already programmed before.  
 If you haven't consider reading the book instead! (Link coming later)
 
@@ -8,7 +8,7 @@ MeowScript is
 - dynamic typed
 - lexical scoped
 - object oriented
-- procederal
+- procedural
 - structured
 - half context free
 - lazy
